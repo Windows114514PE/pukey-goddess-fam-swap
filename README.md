@@ -3,15 +3,17 @@
 把《酒鬼女神的酒诡 / **PUKEY GODDESS SHOT TRICK**》里陪酒娘 **Fam** 的 34 段动画，
 换成实拍素材里抠出来的人物。
 
-![预览](docs/preview.png)
+[![点击播放 42 秒宣传片](docs/poster.jpg)](docs/promo.mp4)
 
-**[▶ 42 秒宣传片](docs/promo.mp4)**（原片 / 抠像 / 游戏内效果三段对照）
+**[▶ 观看宣传片](docs/promo.mp4)**：原片 → 抠像 → 游戏内效果，三段对照。
 
 > 初版（v0.1）· 34 个 MP4 · 2560×1440 / 24fps / 纯绿底 · 共约 21 MB
 
 ---
 
 ## 它做了什么
+
+![四段素材拼图](docs/preview.png)
 
 游戏里 Fam 的四组动作，按文件替换成同长度的自制 MP4：
 
