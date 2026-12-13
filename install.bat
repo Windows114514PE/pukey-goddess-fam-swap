@@ -7,8 +7,8 @@ echo    PUKEY 女神 - Fam 角色替换 MOD  v0.1
 echo    前提：游戏内已装好 UE4SS + MovieSwap
 echo ==============================================
 echo.
-set /p GAME=请粘贴游戏根目录（例：D:\Steam\steamapps\common\PUKEY_GODDESS_SHOT_TRICK）：
-if "%GAME%"=="" goto cancel
+if "%~1"=="" (set /p GAME=请粘贴游戏根目录（例：D:\Steam\steamapps\common\PUKEY_GODDESS_SHOT_TRICK）：) else (set GAME=%~1)
+if "!GAME!"=="" goto cancel
 set GAME=%GAME:"=%
 :trimtail
 if "!GAME:~-1!"==" " set GAME=!GAME:~0,-1!& goto trimtail

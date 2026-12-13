@@ -41,10 +41,23 @@
 
 **前置**：游戏里要已经装好 **UE4SS** 和 **MovieSwap** 两个 MOD，本 MOD 只提供视频素材，不包含它们。
 
+| 前置 MOD | 仓库地址 | 说明 |
+|---|---|---|
+| **UE4SS** | <https://github.com/UE4SS-RE/RE-UE4SS> | 游戏脚本注入框架，下载 Release 里的 `UE4SS_v*.zip` |
+| **MovieSwap** | <https://github.com/Gaiser147/PUKEY-Mods> | 视频替换 MOD，在仓库的 `Mods/MovieSwap/` 目录；同一仓库还有 FamSwap 等 |
+
+按上面两个仓库各自 README 装好之后，`ue4ss\Mods\MovieSwap\` 目录应该已经存在，再装本 MOD。
+
 ### 方式一：一键脚本
 
 双击 `install.bat`，按提示粘贴游戏根目录（例如
 `D:\Program Files (x86)\Steam\steamapps\common\PUKEY_GODDESS_SHOT_TRICK`）。
+
+也可以直接带参数跑，跳过提问：
+
+```bat
+install.bat "D:\Steam\steamapps\common\PUKEY_GODDESS_SHOT_TRICK"
+```
 
 ### 方式二：手动
 
@@ -69,6 +82,27 @@ FamSwap : 0
 进游戏坐到牌桌即可看到；游戏已开着时按 **F11** 重新扫描。
 
 ## 卸载
+
+### 一键卸载
+
+双击 `uninstall.bat`，按提示粘贴游戏根目录，确认后执行：
+
+```bat
+uninstall.bat "D:\Steam\steamapps\common\PUKEY_GODDESS_SHOT_TRICK"
+:: 追加 --yes 可跳过确认
+uninstall.bat "D:\Steam\...\PUKEY_GODDESS_SHOT_TRICK" --yes
+```
+
+它只删除**本 MOD 自带的那 34 个文件**（清单见 `uninstall-manifest.txt`，与 `Mods/` 目录一一对应），
+然后清理删空后的 `STANDBY_A_TYPEA_20261014` 子目录。
+
+- 不会碰 `mods.txt`，也不动 UE4SS / MovieSwap 本体；
+- 不会碰其它 MOD 放进 `Fam` 目录的视频（按清单精确比对，不按通配符删）；
+- 游戏正在运行时可能删不掉，脚本会提示你退出后再跑一次。
+
+卸载后进游戏按 **F11**（或重启游戏），Fam 即恢复原版动画。
+
+### 手动卸载
 
 删掉 `ue4ss\Mods\MovieSwap\Movies\Bacchus\Movie\Fam` 下所有 `T_FAM_*` 与
 `STANDBY_A_TYPEA_20261014` 即可（或在安装前先备份该目录）。
@@ -107,10 +141,17 @@ A character-swap mod for **PUKEY GODDESS SHOT TRICK**: replaces the hostess `Fam
 animations with a cut-out performer, rendered as 2560×1440 / 24 fps / pure-green-screen
 H.264 clips so the game's chroma key picks it up.
 
-Requires **UE4SS** + **MovieSwap** already installed. Copy `Mods/MovieSwap/Movies` into
-`<game>\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\ue4ss\Mods\MovieSwap\`, then set
-`MovieSwap : 1` and `FamSwap : 0` in `ue4ss\Mods\mods.txt` (FamSwap's desk mode overwrites
+Requires **UE4SS** (<https://github.com/UE4SS-RE/RE-UE4SS>) and **MovieSwap**
+(<https://github.com/Gaiser147/PUKEY-Mods>, under `Mods/MovieSwap/`) already installed.
+
+Install: run `install.bat "D:\...\PUKEY_GODDESS_SHOT_TRICK"` (or copy
+`Mods/MovieSwap/Movies` into `<game>\PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\ue4ss\Mods\MovieSwap\`),
+then set `MovieSwap : 1` and `FamSwap : 0` in `ue4ss\Mods\mods.txt` (FamSwap's desk mode overwrites
 the videos with static images). Press **F11** in-game to rescan.
+
+Uninstall: run `uninstall.bat "<game root>"` — it removes exactly the 34 files listed in
+`uninstall-manifest.txt` and prunes the empty folders it leaves behind. It never touches
+`mods.txt`, UE4SS, MovieSwap itself, or videos added by other mods.
 
 No game assets are redistributed. The live-action footage is author-provided and contains a
 real person — personal use of this mod only.
